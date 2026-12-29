@@ -32,11 +32,13 @@ struct StatusBarView: View {
     }
 
     private func cell(_ label: String, _ value: Int, background: Color?) -> some View {
-        Text("\(label): \(value)")
+        // Text(verbatim:) 避免數字被加上千分位逗號（1234 → "1,234"）
+        Text(verbatim: "\(label): \(value)")
             .font(.system(size: 12))
             .monospacedDigit()
             .foregroundStyle(WinTheme.label)
             .lineLimit(1)
+            .fixedSize(horizontal: true, vertical: false)
             .padding(.horizontal, 8)
             .frame(maxHeight: .infinity)
             .background(background ?? Color.clear)

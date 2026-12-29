@@ -182,7 +182,7 @@ struct ResultsTableView: View {
                 .padding(.leading, 6)
                 .frame(width: sizeWidth, alignment: .leading)
 
-            Text("\(result.matchCount)")
+            Text(verbatim: "\(result.matchCount)")
                 .lineLimit(1)
                 .padding(.leading, 6)
                 .frame(width: countWidth, alignment: .leading)
@@ -207,8 +207,10 @@ struct ResultsTableView: View {
             Button("Open with Default Program") {
                 model.openWithDefaultApp(result)
             }
-            Button("Open in Editor (Line \(result.matchLineNumbers.first ?? 1))") {
+            Button {
                 model.openInEditor(result, line: result.matchLineNumbers.first ?? 1)
+            } label: {
+                Text(verbatim: "Open in Editor (Line \(result.matchLineNumbers.first ?? 1))")
             }
             Divider()
             Button("Show in Finder") {

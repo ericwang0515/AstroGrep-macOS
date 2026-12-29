@@ -44,6 +44,7 @@ struct PreviewView: View {
     private func content(_ file: FileResult) -> some View {
         let wrap = model.state.wrapLongLines
         let showLineNumbers = model.state.showLineNumbers
+        let numberWidth = lineNumberColumnWidth(for: file)
         return ScrollViewReader { proxy in
             // 關閉 Word Wrap 時同時允許水平與垂直捲動；開啟時只垂直捲動並自動折行
             ScrollView(wrap ? [.vertical] : [.vertical, .horizontal]) {
@@ -57,7 +58,8 @@ struct PreviewView: View {
                         .fixedSize(horizontal: !wrap, vertical: wrap)
                         .padding(.bottom, 16)
                     ForEach(file.lines) { line in
-                        PreviewRow(file: file, line: line, showLineNumber: showLineNumbers, wrap: wrap)
+                        PreviewRow(file: file, line: line, showLineNumber: showLineNumbers,
+                                   numberWidth: numberWidth, wrap: wrap)
                             .id(line.lineNumber)
                     }
                 }
@@ -85,6 +87,14 @@ struct PreviewView: View {
         }
     }
 
+    /// 行號欄寬度：依檔案最大行號的位數計算（4 位數以上自動加寬，避免行號被擠到折行）
+    private func lineNumberColumnWidth(for file: FileResult) -> CGFloat {
+        let maxLineNumber = file.lines.last?.lineNumber ?? 1
+        let digits = max(1, String(maxLineNumber).count)
+        // 等寬字 13pt 的數字寬度約 7.8pt，取 8.3pt 留餘裕；最少 30pt（兩位數）
+        return max(30, CGFloat(digits) * 8.3 + 4)
+    }
+
     // MARK: - 符合導覽（⌘G／⇧⌘G）
 
     private func clampedIndex(_ file: FileResult) -> Int {
@@ -107,15 +117,19 @@ private struct PreviewRow: View {
     let file: FileResult
     let line: DisplayLine
     let showLineNumber: Bool
+    let numberWidth: CGFloat
     let wrap: Bool
 
     var body: some View {
         HStack(alignment: .top, spacing: 0) {
             if showLineNumber {
-                Text("\(line.lineNumber)")
+                // Text(verbatim:) 避免 SwiftUI 對數字套用千分位逗號（1000 → "1,000"）
+                Text(verbatim: "\(line.lineNumber)")
                     .font(.system(size: 13, design: .monospaced))
                     .foregroundStyle(WinTheme.lineNumber)
-                    .frame(width: 30, alignment: .trailing)
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
+                    .frame(width: numberWidth, alignment: .trailing)
                     .padding(.trailing, 6)
             }
             lineText
@@ -126,10 +140,12 @@ private struct PreviewRow: View {
         .onTapGesture(count: 2) {
             model.openInEditor(file, line: line.lineNumber)
         }
-        .help("Double-click to open \(file.fileName) at line \(line.lineNumber)")
+        .help("Double-click to open \(file.fileName) at line \(String(line.lineNumber))")
         .contextMenu {
-            Button("Open in Editor (\(file.fileName), Line \(line.lineNumber))") {
+            Button {
                 model.openInEditor(file, line: line.lineNumber)
+            } label: {
+                Text(verbatim: "Open in Editor (\(file.fileName), Line \(line.lineNumber))")
             }
             Button("Open with Default Program") {
                 model.openWithDefaultApp(file)
