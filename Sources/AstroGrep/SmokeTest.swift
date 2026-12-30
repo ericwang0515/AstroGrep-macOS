@@ -143,6 +143,11 @@ enum SmokeTest {
         if flags.contains("wholeword") { state.wholeWord = true }
         if flags.contains("nowrap") { state.wrapLongLines = false }
         if flags.contains("nolinenumbers") { state.showLineNumbers = false }
+        // 指定結果清單五個固定欄寬：Name,File Extension,Date Modified,Size,Count
+        if let columns = env["ASTROGREP_SMOKE_COLUMNS"] {
+            let values = columns.split(separator: ",").compactMap { Double($0.trimmingCharacters(in: .whitespaces)) }
+            if values.count == 5 { state.columnWidths = values }
+        }
         let model = AppModel(state: state)
 
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 980, height: 700),

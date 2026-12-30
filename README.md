@@ -49,6 +49,7 @@ xattr -dr com.apple.quarantine /Applications/AstroGrep.app
 ### 結果清單與預覽
 
 - 清單欄位：Name、Located In、File Extension、Date Modified、Size、Count；點欄位標題可排序
+- **拖曳欄寬**：拖曳標頭分隔線可左右調整欄寬（滑鼠移上去會顯示左右調整游標與提示線），調整後的寬度會記住；在分隔線上雙擊可把相鄰欄位重設為預設寬度；Located In 會自動吸收剩餘空間
 - 依副檔名顯示不同小圖示（swift／xml／json／html／docx／csv／圖片…）
 - 選取檔案後下方預覽：粗體等寬路徑、灰色行號與上下文行、符合行黑色粗體、符合文字橘底白字
 - **開啟檔案**：
@@ -121,13 +122,13 @@ xattr -dr com.apple.quarantine /Applications/AstroGrep.app
 需求：Xcode 16 以上（Swift 6 工具鏈）、macOS 14 以上、Apple Silicon。
 
 ```bash
-./scripts/package.sh        # 編譯 release，產生 dist/AstroGrep.app 與 dist/AstroGrep-0.1.0-arm64.zip
+./scripts/package.sh        # 編譯 release，產生 dist/AstroGrep.app 與 dist/AstroGrep-0.1.1-arm64.zip
 open dist/AstroGrep.app
 ./scripts/test.sh           # 執行單元測試（58 個）
 ```
 
 > 打包好的 `AstroGrep.app` 是 ad-hoc 簽章、未經公證。專案放在 SMB 網路磁碟上時，直接雙擊會由系統以 App Translocation 從隨機唯讀路徑執行（功能正常，但每次路徑不同）；
-> 想正常安裝請把 `dist/AstroGrep-0.1.0-arm64.zip` 解壓到本機後，將 `AstroGrep.app` 拖進 `/Applications`。
+> 想正常安裝請把 `dist/AstroGrep-0.1.1-arm64.zip` 解壓到本機後，將 `AstroGrep.app` 拖進 `/Applications`。
 > 若第一次開啟被 Gatekeeper 阻擋，請到「系統設定 → 隱私權與安全性」按「仍要打開」，或先執行 `xattr -dr com.apple.quarantine /Applications/AstroGrep.app`。
 
 > **為什麼腳本都帶 `--disable-index-store` 與 `--scratch-path`？**
@@ -156,6 +157,7 @@ ASTROGREP_SMOKE_OUT="$TMPDIR/smoke.png" "$SCRATCH/debug/AstroGrep"
 - 輸出：`smoke.png`、`smoke.csv`、`smoke.html`、`smoke.txt`
 - `ASTROGREP_SMOKE_FLAGS=namesonly,negation,regex,nobuffer,wholeword,casesensitive,nowrap,nolinenumbers`：以不同搜尋選項截圖
 - `ASTROGREP_SMOKE_SELECT=long_line.txt`：指定要選取預覽的檔名
+- `ASTROGREP_SMOKE_COLUMNS=220,70,150,110,70`：指定結果清單五個固定欄寬（Name、File Extension、Date Modified、Size、Count）
 - `ASTROGREP_SMOKE_VIEW=exclusions|options|about|print|groups|ruleeditor`：改抓各對話框的快照
 - `ASTROGREP_SMOKE_ACTION=editor-fail|editor-ok|editor-args`：測試編輯器指令失敗提示、成功時不提示，以及參數引號處理（輔助腳本會把實際收到的參數寫到 `ASTROGREP_SMOKE_OUT`）
 

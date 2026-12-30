@@ -165,8 +165,11 @@ struct PersistedState: Codable, Equatable, Sendable {
     var promptOnExcludedOrError: Bool = false
     var showLineNumbers: Bool = true
     var wrapLongLines: Bool = true
+    /// 結果清單欄寬（Name、File Extension、Date Modified、Size、Count；Located In 自動佔剩餘空間）
+    var columnWidths: [Double] = PersistedState.defaultColumnWidths
 
     static let allFilesGroupID = UUID()
+    static let defaultColumnWidths: [Double] = [138, 92, 142, 86, 56]
 
     init() {}
 
@@ -200,6 +203,7 @@ struct PersistedState: Codable, Equatable, Sendable {
         case showAllResultsAfterSearch, contextLines, encodingID
         case fileTypeGroups, exclusionRules, recentPaths, recentPatterns, maxRecentPaths
         case editorCommand, saveOptionsOnExit, promptOnExcludedOrError, showLineNumbers, wrapLongLines
+        case columnWidths
     }
 
     init(from decoder: Decoder) throws {
@@ -230,6 +234,8 @@ struct PersistedState: Codable, Equatable, Sendable {
         promptOnExcludedOrError = try c.decodeIfPresent(Bool.self, forKey: .promptOnExcludedOrError) ?? d.promptOnExcludedOrError
         showLineNumbers = try c.decodeIfPresent(Bool.self, forKey: .showLineNumbers) ?? d.showLineNumbers
         wrapLongLines = try c.decodeIfPresent(Bool.self, forKey: .wrapLongLines) ?? d.wrapLongLines
+        let widths = try c.decodeIfPresent([Double].self, forKey: .columnWidths) ?? d.columnWidths
+        columnWidths = (widths.count == 5 && widths.allSatisfy { $0.isFinite && $0 > 0 }) ? widths : d.columnWidths
     }
 
     // MARK: 讀寫

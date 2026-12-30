@@ -21,7 +21,7 @@ struct AboutView: View {
                         .font(.system(size: 27, design: .serif))
                         .italic()
                         .foregroundStyle(Color.black)
-                    Text("Version 0.1.0 (macOS)")
+                    Text("Version 0.1.1 (macOS)")
                         .font(.system(size: 11))
                         .foregroundStyle(WinTheme.label)
                     Text("A native macOS reimplementation of AstroGrep 4.4.9.")

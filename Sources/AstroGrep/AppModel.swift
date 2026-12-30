@@ -247,6 +247,17 @@ final class AppModel: ObservableObject {
         state.exclusionRules = ExclusionRule.defaults()
     }
 
+    // MARK: - 結果清單欄寬
+
+    /// 儲存使用者拖曳調整後的欄寬（Name、File Extension、Date Modified、Size、Count）
+    func saveColumnWidths(_ widths: [Double]) {
+        guard widths.count == 5 else { return }
+        let rounded = widths.map { (($0 * 2).rounded() / 2) }   // 以 0.5pt 為單位
+        if state.columnWidths != rounded {
+            state.columnWidths = rounded
+        }
+    }
+
     // MARK: - Options 對話框
 
     /// 套用 Options 對話框的內容
