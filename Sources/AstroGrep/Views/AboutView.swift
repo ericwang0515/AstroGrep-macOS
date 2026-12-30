@@ -44,9 +44,13 @@ struct AboutView: View {
                 Text("Created by Theodore Ward and converted to .NET by Curtis Beard")
                     .font(.system(size: 11))
                     .foregroundStyle(WinTheme.label)
-                Text("macOS version written in SwiftUI.")
-                    .font(.system(size: 11))
-                    .foregroundStyle(.secondary)
+                // macOS 復刻者署名（只放 email，可點擊開啟郵件程式）
+                HStack(spacing: 4) {
+                    Text("macOS reimplementation by")
+                        .font(.system(size: 11))
+                        .foregroundStyle(WinTheme.label)
+                    linkButton("ericwang0515@gmail.com", url: "mailto:ericwang0515@gmail.com")
+                }
                 HStack(spacing: 0) {
                     linkButton("AstroGrep Home Page", url: "https://astrogrep.sourceforge.net/")
                     Spacer()

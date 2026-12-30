@@ -10,6 +10,20 @@
 
 ![主視窗](docs/screenshot.png)
 
+> **English summary** — AstroGrep for macOS is a native SwiftUI reimplementation of the Windows grep utility [AstroGrep](https://astrogrep.sourceforge.net/). It reproduces the original interface (search panel, results list, preview pane, Exclusions/Options/Print/About dialogs, orange binoculars icon) and adds macOS conveniences such as editor integration at a specific line, Word Wrap with horizontal scrolling, and configurable exclusions. Apple Silicon (arm64) only, macOS 14 or later. Licensed under GPL-3.0. Reimplementation by ericwang0515@gmail.com.
+
+## 安裝（從 GitHub Releases）
+
+1. 到 [Releases](https://github.com/ericwang0515/AstroGrep-macOS/releases) 下載最新版的 `AstroGrep-<version>-arm64.zip`
+2. 解壓縮後把 `AstroGrep.app` 拖進 `/Applications`
+3. 第一次開啟時，由於 App 是 ad-hoc 簽章、未經 Apple 公證，macOS 會阻擋。請到「系統設定 → 隱私權與安全性」按「仍要開啟」，或先執行：
+
+```bash
+xattr -dr com.apple.quarantine /Applications/AstroGrep.app
+```
+
+需求：Apple Silicon（arm64）、macOS 14 以上（不支援 Intel Mac）。
+
 ## 介面與功能
 
 ### 左側搜尋面板（AstroGrep Search）
@@ -83,7 +97,7 @@
 
 ![About](docs/screenshot-about.png)
 
-包含原版風格的橘色望遠鏡標誌、版本資訊與 AstroGrep Home Page／GNU License 連結。
+包含原版風格的橘色望遠鏡標誌、版本資訊、macOS 復刻者署名（`ericwang0515@gmail.com`，可點擊開啟郵件程式）與 AstroGrep Home Page／GNU License 連結。
 
 ## 操作方式
 
@@ -147,6 +161,7 @@ ASTROGREP_SMOKE_OUT="$TMPDIR/smoke.png" "$SCRATCH/debug/AstroGrep"
 
 ```
 Package.swift
+LICENSE                      GNU General Public License v3.0
 Sources/
   AstroGrepCore/            搜尋核心（無 UI 相依，可單元測試）
     SearchOptions.swift     搜尋選項（Regex、否定搜尋、只列檔名、排除條件…）
@@ -192,5 +207,7 @@ scripts/
 
 ## 授權與致謝
 
+- 本專案以 **GNU General Public License v3.0** 釋出，全文見 [LICENSE](LICENSE)。
 - 原版 AstroGrep 由 Theodore Ward 與 Curtis Beard 開發，採 GNU General Public License v3；本專案為 macOS 版乾淨室重寫，未使用原版程式碼，但介面設計、預設排除清單與 App 圖示皆沿用原版。
+- macOS 復刻：ericwang0515@gmail.com
 - AstroGrep Home Page：<https://astrogrep.sourceforge.net/>
