@@ -8,9 +8,11 @@
 - 需要 **macOS 14 以上**
 - 無第三方套件依賴
 
+[![☕ Buy me a coffee](https://img.shields.io/badge/%E2%98%95%20Buy%20me%20a%20coffee-PayPal-00457C?logo=paypal&logoColor=white)](https://paypal.me/ericwang0515)
+
 ![主視窗](docs/screenshot.png)
 
-> **English summary** — AstroGrep for macOS is a native SwiftUI reimplementation of the Windows grep utility [AstroGrep](https://astrogrep.sourceforge.net/). It reproduces the original interface (search panel, results list, preview pane, Exclusions/Options/Print/About dialogs, orange binoculars icon) and adds macOS conveniences such as editor integration at a specific line, Word Wrap with horizontal scrolling, and configurable exclusions. Apple Silicon (arm64) only, macOS 14 or later. Licensed under GPL-3.0. Reimplementation by ericwang0515@gmail.com.
+> **English summary** — AstroGrep for macOS is a native SwiftUI reimplementation of the Windows grep utility [AstroGrep](https://astrogrep.sourceforge.net/). It reproduces the original interface (search panel, results list, preview pane, Exclusions/Options/Print/About dialogs, orange binoculars icon) and adds macOS conveniences such as editor integration at a specific line, Word Wrap with horizontal scrolling, and configurable exclusions. Apple Silicon (arm64) only, macOS 14 or later. Licensed under GPL-3.0. Reimplementation by ericwang0515@gmail.com. Support the project: [☕ Buy me a coffee](https://paypal.me/ericwang0515) via PayPal.
 
 ## 安裝（從 GitHub Releases）
 
@@ -204,6 +206,10 @@ scripts/
 - PDF、Word、Excel、媒體標籤等外掛尚未實作
 - 原版 Windows 專屬功能（右鍵選單整合、桌面／開始功能表捷徑、多語系介面）未實作
 - 原版預設排除清單不含 `node_modules`；需要時請在 Exclusions 自行新增 Directory／Name `node_modules`
+
+## ☕ 贊助
+
+如果這個工具對你有幫助，歡迎 [☕ Buy me a coffee](https://paypal.me/ericwang0515) via PayPal。
 
 ## 授權與致謝
 
